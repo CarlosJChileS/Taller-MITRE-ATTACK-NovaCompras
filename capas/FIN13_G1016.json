@@ -37,7 +37,7 @@
     {
       "techniqueID": "T1134.003",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1134.003.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -45,7 +45,7 @@
     {
       "techniqueID": "T1087",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1087.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -53,7 +53,7 @@
     {
       "techniqueID": "T1087.002",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1087.002.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -61,7 +61,7 @@
     {
       "techniqueID": "T1098.007",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1098.007.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -69,7 +69,7 @@
     {
       "techniqueID": "T1071.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1071.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -77,7 +77,7 @@
     {
       "techniqueID": "T1560.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1560.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -85,7 +85,7 @@
     {
       "techniqueID": "T1547.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1547.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -93,7 +93,7 @@
     {
       "techniqueID": "T1059.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1059.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -101,7 +101,7 @@
     {
       "techniqueID": "T1059.003",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1059.003.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -109,7 +109,7 @@
     {
       "techniqueID": "T1059.005",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1059.005.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -117,7 +117,7 @@
     {
       "techniqueID": "T1136.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1136.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -125,7 +125,7 @@
     {
       "techniqueID": "T1005",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1005.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -133,7 +133,7 @@
     {
       "techniqueID": "T1565",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1565.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -141,7 +141,7 @@
     {
       "techniqueID": "T1074.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1074.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -149,7 +149,7 @@
     {
       "techniqueID": "T1140",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1140.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -157,7 +157,7 @@
     {
       "techniqueID": "T1587.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1587.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -165,7 +165,7 @@
     {
       "techniqueID": "T1190",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1190.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -173,7 +173,7 @@
     {
       "techniqueID": "T1133",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1133.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -181,7 +181,7 @@
     {
       "techniqueID": "T1083",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1083.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -189,7 +189,7 @@
     {
       "techniqueID": "T1657",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1657.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -197,7 +197,7 @@
     {
       "techniqueID": "T1589",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1589.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -205,7 +205,7 @@
     {
       "techniqueID": "T1590.004",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1590.004.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -213,7 +213,7 @@
     {
       "techniqueID": "T1564.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1564.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -221,7 +221,7 @@
     {
       "techniqueID": "T1574.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1574.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -229,7 +229,7 @@
     {
       "techniqueID": "T1105",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1105.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -237,7 +237,7 @@
     {
       "techniqueID": "T1056.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1056.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -245,7 +245,7 @@
     {
       "techniqueID": "T1036",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1036.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -253,7 +253,7 @@
     {
       "techniqueID": "T1036.004",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1036.004.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -261,7 +261,7 @@
     {
       "techniqueID": "T1036.005",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1036.005.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -269,7 +269,7 @@
     {
       "techniqueID": "T1556",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1556.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -277,7 +277,7 @@
     {
       "techniqueID": "T1046",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1046.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -285,7 +285,7 @@
     {
       "techniqueID": "T1135",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1135.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -293,7 +293,7 @@
     {
       "techniqueID": "T1588.002",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1588.002.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -301,7 +301,7 @@
     {
       "techniqueID": "T1003.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1003.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -309,7 +309,7 @@
     {
       "techniqueID": "T1003.002",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1003.002.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -317,7 +317,7 @@
     {
       "techniqueID": "T1003.003",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1003.003.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -325,7 +325,7 @@
     {
       "techniqueID": "T1069",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1069.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -333,7 +333,7 @@
     {
       "techniqueID": "T1572",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1572.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -341,7 +341,7 @@
     {
       "techniqueID": "T1090.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1090.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -349,7 +349,7 @@
     {
       "techniqueID": "T1021.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1021.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -357,7 +357,7 @@
     {
       "techniqueID": "T1021.002",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1021.002.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -365,7 +365,7 @@
     {
       "techniqueID": "T1021.004",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1021.004.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -373,7 +373,7 @@
     {
       "techniqueID": "T1021.006",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1021.006.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -381,7 +381,7 @@
     {
       "techniqueID": "T1053.005",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1053.005.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -389,7 +389,7 @@
     {
       "techniqueID": "T1505.003",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1505.003.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -397,7 +397,7 @@
     {
       "techniqueID": "T1082",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1082.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -405,7 +405,7 @@
     {
       "techniqueID": "T1016",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1016.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -413,7 +413,7 @@
     {
       "techniqueID": "T1016.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1016.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -421,7 +421,7 @@
     {
       "techniqueID": "T1049",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1049.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -429,7 +429,7 @@
     {
       "techniqueID": "T1552.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1552.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -437,7 +437,7 @@
     {
       "techniqueID": "T1550.002",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1550.002.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -445,7 +445,7 @@
     {
       "techniqueID": "T1078.001",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1078.001.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
@@ -453,7 +453,7 @@
     {
       "techniqueID": "T1047",
       "color": "#1abc9c",
-      "comment": "",
+      "comment": "FIN13 (G1016): tecnica documentada en ATT&CK para este grupo (retail LatAm). ID T1047.",
       "enabled": true,
       "score": 1,
       "showSubtechniques": true
