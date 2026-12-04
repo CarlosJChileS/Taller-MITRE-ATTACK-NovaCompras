@@ -1,0 +1,397 @@
+{
+  "name": "FIN6 (G0037) - Comercio electronico",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Tecnicas de FIN6 / Magecart Group 6 contra retail y e-commerce. Color azul. Puntaje 1.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "PRE",
+      "Office 365",
+      "SaaS",
+      "IaaS",
+      "Google Workspace",
+      "Azure AD",
+      "Containers"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "none"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1134",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1087.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1119",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.007",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1555",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1555.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1213.006",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1005",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1074.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1573.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1068",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.004",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1046",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1095",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.010",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1588.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.003",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1572",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1018",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1553.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1569.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1102",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1047",
+      "color": "#3498db",
+      "comment": "",
+      "enabled": true,
+      "score": 1,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff",
+      "#ff6666"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "FIN6",
+      "color": "#3498db"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "organizacion",
+      "value": "NovaCompras"
+    },
+    {
+      "name": "sector",
+      "value": "comercio electronico"
+    },
+    {
+      "name": "autores",
+      "value": "Luis Figueroa; Carlos Chile"
+    },
+    {
+      "name": "attack_version",
+      "value": "v20"
+    }
+  ],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

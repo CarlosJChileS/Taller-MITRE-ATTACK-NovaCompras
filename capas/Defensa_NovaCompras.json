@@ -1,0 +1,131 @@
+{
+  "name": "Capa de defensa - NovaCompras",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Tecnicas cubiertas por mitigaciones propuestas (verde). T1589 queda como riesgo residual (pre-compromise).",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "PRE",
+      "Office 365",
+      "SaaS",
+      "IaaS",
+      "Google Workspace",
+      "Azure AD",
+      "Containers"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "none"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1017 User Training + M1054 Software Configuration (SPF/DKIM/DMARC) + filtrado de adjuntos",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1017 + M1040 Behavior Prevention on Endpoint (ASR)",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1032 Multi-factor Authentication en VPN, AD y panel de merchants",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.007",
+      "tactic": "execution",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1021 Restrict Web-Based Content, CSP estricto, SRI y revision de cambios en checkout",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "tactic": "exfiltration",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1031 Network Intrusion Prevention y M1037 Filter Network Traffic hacia dominios no autorizados",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "color": "#27ae60",
+      "score": 1,
+      "comment": "Cubierta por M1053 Data Backup (backups offline/inmutables) y segmentacion",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff",
+      "#ff6666"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Mitigada",
+      "color": "#27ae60"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "organizacion",
+      "value": "NovaCompras"
+    },
+    {
+      "name": "sector",
+      "value": "comercio electronico"
+    },
+    {
+      "name": "autores",
+      "value": "Luis Figueroa; Carlos Chile"
+    },
+    {
+      "name": "attack_version",
+      "value": "v20"
+    }
+  ],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}

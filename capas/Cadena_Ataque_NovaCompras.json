@@ -1,0 +1,140 @@
+{
+  "name": "Cadena de ataque - NovaCompras",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "7 pasos TTP contra NovaCompras: reconocimiento hasta impacto (skimming + ransomware).",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "PRE",
+      "Office 365",
+      "SaaS",
+      "IaaS",
+      "Google Workspace",
+      "Azure AD",
+      "Containers"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "none"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1589",
+      "tactic": "reconnaissance",
+      "comment": "Reconocimiento: el actor investiga en LinkedIn a personal de TI y finanzas de NovaCompras para armar la lista de correos nombre.apellido@novacompras.com",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "comment": "Acceso inicial: correo spearphishing a soporte@novacompras.com con adjunto 'Actualizacion_Pasarela_Pago.docx' que descarga un loader",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "comment": "Ejecucion: el analista abre el documento y habilita contenido; se ejecuta PowerShell malicioso",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "comment": "Persistencia/movimiento: usa credenciales administrativas capturadas del panel de merchants y de Active Directory",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.007",
+      "tactic": "execution",
+      "comment": "Coleccion Magecart: inyecta JavaScript skimmer en checkout.js de NovaCompras para capturar datos de tarjeta",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "tactic": "exfiltration",
+      "comment": "Exfiltracion: envia datos de pago mediante HTTP POST a un dominio falso similar a pagos-novacompras.com",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "comment": "Impacto: cifra servidores de pedidos, inventario y backups locales; exige rescate en criptomoneda",
+      "color": "#e74c3c",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff",
+      "#ff6666"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Paso de la cadena",
+      "color": "#e74c3c"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "organizacion",
+      "value": "NovaCompras"
+    },
+    {
+      "name": "sector",
+      "value": "comercio electronico"
+    },
+    {
+      "name": "autores",
+      "value": "Luis Figueroa; Carlos Chile"
+    },
+    {
+      "name": "attack_version",
+      "value": "v20"
+    }
+  ],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}
