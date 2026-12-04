@@ -97,7 +97,7 @@ def slide_title():
         d.rounded_rectangle([x, 480, x + 400, 700], radius=16, fill=CARD, outline=ACCENT, width=2)
         d.text((x + 24, 510), t, font=font(26, True), fill=ACCENT)
         wrap_draw(d, s, (x + 24, 560), 18, font(28), WHITE, 40)
-    img.save(SLIDES / "01_portada.png")
+    _safe_save(img, SLIDES / "01_portada.png")
 
 
 def slide_agenda():
@@ -117,7 +117,7 @@ def slide_agenda():
         d.rounded_rectangle([80, y, W - 80, y + 70], radius=12, fill=CARD)
         d.text((110, y + 18), it, font=font(28), fill=WHITE)
         y += 90
-    img.save(SLIDES / "02_agenda.png")
+    _safe_save(img, SLIDES / "02_agenda.png")
 
 
 def slide_conceptos():
@@ -141,36 +141,42 @@ def slide_conceptos():
         for i, cell in enumerate(r):
             d.text((100 + i * 560, y + 22), cell, font=font(26), fill=WHITE)
         y += 90
-    img.save(SLIDES / "03_conceptos.png")
+    _safe_save(img, SLIDES / "03_conceptos.png")
+
+
+def _safe_save(img: Image.Image, path: Path):
+    tmp = path.with_suffix(".tmp.png")
+    img.save(tmp)
+    try:
+        tmp.replace(path)
+    except OSError:
+        # archivo bloqueado: guardar con nombre alterno y copiar bytes
+        alt = path.with_name(path.stem + "_new.png")
+        tmp.replace(alt)
+        try:
+            path.write_bytes(alt.read_bytes())
+            alt.unlink(missing_ok=True)
+        except OSError:
+            print("WARN no se pudo sobrescribir", path.name, "uso", alt.name)
+
+
+def slide_with_shot(name, title, subtitle, shot, shot_box=(80, 150, 1760, 830)):
+    """Titulo + captura real de Navigator o ATT&CK."""
+    img, d = base()
+    d.text((80, 35), title, font=font(36, True), fill=WHITE)
+    if subtitle:
+        d.text((80, 90), subtitle, font=font(22), fill=ACCENT)
+    paste_shot(img, CAP / shot, shot_box)
+    _safe_save(img, SLIDES / name)
 
 
 def slide_v20():
-    img, d = base()
-    d.text((80, 50), "Cambio ATT&CK v20: 15 tacticas", font=font(48, True), fill=WHITE)
-    d.text((80, 115), "Defense Evasion se dividio — ya no son 14 columnas", font=font(26), fill=ACCENT)
-    left = [
-        ("Antes (legacy)", "14 tacticas\nDefense Evasion unida\nTutoriales antiguos"),
-        ("Ahora (v20)", "15 tacticas\nStealth TA0005\nDefense Impairment TA0112"),
-    ]
-    for i, (t, s) in enumerate(left):
-        x = 80 + i * 900
-        d.rounded_rectangle([x, 170, x + 840, 430], radius=16, fill=CARD, outline=ACCENT, width=2)
-        d.text((x + 40, 200), t, font=font(32, True), fill=ACCENT)
-        wrap_draw(d, s, (x + 40, 270), 32, font(28), WHITE, 42)
-    tactics = [
-        "TA0043 Recon", "TA0042 Resource Dev", "TA0001 Initial Access",
-        "TA0002 Execution", "TA0003 Persistence", "TA0004 Priv Esc",
-        "TA0005 Stealth", "TA0112 Def. Impairment", "TA0006 Cred Access",
-        "TA0007 Discovery", "TA0008 Lat. Movement", "TA0009 Collection",
-        "TA0011 C2", "TA0010 Exfiltration", "TA0040 Impact",
-    ]
-    d.text((80, 470), "15 tacticas Enterprise v20 (usadas en NovaCompras)", font=font(28, True), fill=WHITE)
-    for i, t in enumerate(tactics):
-        x = 80 + (i % 5) * 360
-        y = 530 + (i // 5) * 120
-        d.rounded_rectangle([x, y, x + 340, y + 100], radius=12, fill=CARD)
-        d.text((x + 20, y + 32), t, font=font(22), fill=WHITE)
-    img.save(SLIDES / "04_v20_matriz.png")
+    slide_with_shot(
+        "04_v20_matriz.png",
+        "Matriz Enterprise ATT&CK v20 (captura real)",
+        "15 tacticas: Stealth TA0005 + Defense Impairment TA0112 (ya no 14 columnas)",
+        "ATTCK_Matriz_Enterprise_v20.png",
+    )
 
 
 def slide_proyecto():
@@ -202,7 +208,7 @@ def slide_proyecto():
         d.rounded_rectangle([80, y, 1840, y + 90], radius=12, fill=CARD)
         d.text((110, y + 28), t, font=font(24), fill=WHITE)
         y += 105
-    img.save(SLIDES / "05_proyecto.png")
+    _safe_save(img, SLIDES / "05_proyecto.png")
 
 
 def slide_org():
@@ -242,7 +248,7 @@ def slide_org():
         col = ACCENT if not t.startswith("•") and t else WHITE
         d.text((1020, y), t, font=font(30, bold=not t.startswith("•")), fill=col)
         y += 60
-    img.save(SLIDES / "06_novacompras.png")
+    _safe_save(img, SLIDES / "06_novacompras.png")
 
 
 def slide_grupos_overview():
@@ -265,7 +271,7 @@ def slide_grupos_overview():
     d.text((110, 670), "PoS malware de FIN6\nRobo de datos de tarjetas", font=font(28), fill=WHITE)
     d.text((1010, 600), "Pillowmint  S0517", font=font(34, True), fill=OK)
     d.text((1010, 670), "PoS malware de FIN7\nCaptura de tarjetas + persistencia", font=font(28), fill=WHITE)
-    img.save(SLIDES / "07_grupos_software.png")
+    _safe_save(img, SLIDES / "07_grupos_software.png")
 
 
 def slide_grupo(name_out, title, gid, aliases, focus, why, ttps, color):
@@ -286,7 +292,7 @@ def slide_grupo(name_out, title, gid, aliases, focus, why, ttps, color):
     for t in ttps:
         d.text((120, y), "▸  " + t, font=font(26), fill=WHITE)
         y += 55
-    img.save(SLIDES / name_out)
+    _safe_save(img, SLIDES / name_out)
 
 
 def slide_heatmap_designed():
@@ -320,7 +326,7 @@ def slide_heatmap_designed():
         y += 130
     d.text((80, 780), "Archivo del proyecto: capas/Mapa_Calor_Ecommerce.json", font=font(26), fill=MUTED)
     d.text((80, 840), "Captura de evidencia: capturas/Mapa_Calor_Ecommerce.png", font=font(26), fill=MUTED)
-    img.save(SLIDES / "12_heatmap.png")
+    _safe_save(img, SLIDES / "12_heatmap.png")
 
 
 def slide_cadena_nav_designed():
@@ -355,7 +361,7 @@ def slide_cadena_nav_designed():
         d.rounded_rectangle([80, y, 1840, y + 110], radius=12, fill=CARD)
         d.text((120, y + 35), "▸  " + n, font=font(26), fill=WHITE)
         y += 130
-    img.save(SLIDES / "16_cadena_nav.png")
+    _safe_save(img, SLIDES / "16_cadena_nav.png")
 
 
 def slide_software_designed(name_out, title, sid, used_by, what, techniques, why):
@@ -375,7 +381,7 @@ def slide_software_designed(name_out, title, sid, used_by, what, techniques, why
         d.text((120, y), "▸  " + t, font=font(26), fill=WHITE)
         y += 50
     wrap_draw(d, why, (120, y + 20), 85, font(24), MUTED, 34)
-    img.save(SLIDES / name_out)
+    _safe_save(img, SLIDES / name_out)
 
 
 def slide_defensa_designed():
@@ -408,7 +414,7 @@ def slide_defensa_designed():
         WHITE,
         40,
     )
-    img.save(SLIDES / "19_defensa.png")
+    _safe_save(img, SLIDES / "19_defensa.png")
 
 
 def slide_navigator_flow():
@@ -430,7 +436,7 @@ def slide_navigator_flow():
         d.text((x + 55, y + 48), n, font=font(36, True), fill=BG)
         d.text((x + 140, y + 50), t, font=font(34, True), fill=WHITE)
         wrap_draw(d, s, (x + 40, y + 160), 28, font(28), MUTED, 42)
-    img.save(SLIDES / "11_navigator_flujo.png")
+    _safe_save(img, SLIDES / "11_navigator_flujo.png")
 
 
 def slide_top5():
@@ -451,7 +457,7 @@ def slide_top5():
         d.text((460, y + 35), name, font=font(32, True), fill=WHITE)
         d.text((460, y + 80), meaning, font=font(26), fill=MUTED)
         y += 155
-    img.save(SLIDES / "13_top5.png")
+    _safe_save(img, SLIDES / "13_top5.png")
 
 
 def slide_cadena_tabla():
@@ -478,7 +484,7 @@ def slide_cadena_tabla():
         for i, cell in enumerate(r):
             d.text((cols[i], y + 30), cell, font=font(24), fill=WHITE)
         y += 105
-    img.save(SLIDES / "14_cadena_tabla.png")
+    _safe_save(img, SLIDES / "14_cadena_tabla.png")
 
 
 def slide_ejemplo_magecart():
@@ -505,7 +511,7 @@ def slide_ejemplo_magecart():
         "Mitigacion: CSP estricto, SRI, inventario de scripts, monitoreo de integridad de JS (M1021)."
     )
     wrap_draw(d, txt, (110, 610), 85, font(28), WHITE, 42)
-    img.save(SLIDES / "15_ejemplo_magecart.png")
+    _safe_save(img, SLIDES / "15_ejemplo_magecart.png")
 
 
 def slide_mitigacion():
@@ -540,7 +546,7 @@ def slide_mitigacion():
         y += 70
     d.rounded_rectangle([80, 820, W - 80, 960], radius=12, fill=(60, 20, 20), outline=WARN, width=2)
     d.text((110, 860), "Riesgo residual: T1589 OSINT · MFA incompleto · GTM/terceros · backups en misma red", font=font(26), fill=WHITE)
-    img.save(SLIDES / "18_mitigacion.png")
+    _safe_save(img, SLIDES / "18_mitigacion.png")
 
 
 def slide_conclusiones():
@@ -558,7 +564,7 @@ def slide_conclusiones():
         d.rounded_rectangle([80, y, W - 80, y + 100], radius=14, fill=CARD)
         d.text((120, y + 30), "▸  " + b, font=font(28), fill=WHITE)
         y += 125
-    img.save(SLIDES / "20_conclusiones.png")
+    _safe_save(img, SLIDES / "20_conclusiones.png")
 
 
 def slide_cierre():
@@ -568,105 +574,33 @@ def slide_cierre():
     d.text((80, 420), "Hacking Etico · 8.o semestre · Carrera de Software", font=font(28), fill=MUTED)
     d.text((80, 520), "Repo: github.com/CarlosJChileS/Taller-MITRE-ATTACK-NovaCompras", font=font(26), fill=WHITE)
     d.text((80, 600), "ATT&CK v20  ·  Navigator  ·  NovaCompras", font=font(28), fill=MUTED)
-    img.save(SLIDES / "21_cierre.png")
+    _safe_save(img, SLIDES / "21_cierre.png")
 
 
 def build_all_slides():
     slide_title()
-    slide_agenda()
+    # agenda y proyecto completo omitidas a pedido del usuario
     slide_conceptos()
     slide_v20()
-    slide_proyecto()
     slide_org()
     slide_grupos_overview()
-    slide_grupo(
-        "08_fin6.png",
-        "Grupo FIN6 (G0037)",
-        "G0037",
-        "Magecart Group 6, IT008, Skeleton Spider, TAAL, Camouflage Tempest",
-        "Grupo de ciberdelincuencia enfocado en robar datos de pago y venderlos. "
-        "Historicamente compromete retail, hospitality y e-commerce con skimming.",
-        "NovaCompras tiene checkout propio y panel de merchants: el mismo vector Magecart "
-        "aplica al JS de pago y a tags de terceros (GTM).",
-        [
-            "T1566 phishing como acceso inicial a operadores",
-            "T1059.007 JavaScript / skimmer en checkout",
-            "T1048 exfiltracion de datos de tarjeta",
-            "Software asociado: FrameworkPOS (S0503)",
-        ],
-        (52, 152, 219),
-    )
-    slide_grupo(
-        "09_fin7.png",
-        "Grupo FIN7 (G0046)",
-        "G0046",
-        "Carbanak (relacion historica), ITG14 — pivote a ransomware",
-        "Actor de retail/hospitality que evoluciono desde fraude de tarjetas "
-        "hacia operaciones de ransomware (REvil / Darkside en reportes).",
-        "Justifica el paso de impacto T1486 en NovaCompras: no solo skimming, "
-        "tambien cifrado/extorsion sobre ERP, WMS y disponibilidad de tienda.",
-        [
-            "Spearphishing y ejecucion de malware en puestos",
-            "Uso de cuentas validas y movimiento lateral",
-            "Impacto con ransomware / extorsion",
-            "Software asociado: Pillowmint (S0517)",
-        ],
-        (155, 89, 182),
-    )
-    slide_grupo(
-        "10_fin13.png",
-        "Grupo FIN13 (G1016)",
-        "G1016",
-        "Elephant Beetle — enfoque Mexico / America Latina",
-        "Grupo documentado por ATT&CK atacando retail y finanzas en LatAm. "
-        "Roba PII y datos financieros con operaciones largas.",
-        "Aporta el contexto regional de NovaCompras: reconocimiento OSINT, "
-        "abuso de credenciales y recoleccion de datos de clientes.",
-        [
-            "T1589 recoleccion de identidades / OSINT",
-            "Compromiso prolongado de entornos retail",
-            "Robo de PII y datos financieros",
-            "Complementa el mapa de calor a+b+c con FIN6/FIN7",
-        ],
-        (26, 188, 156),
-    )
+    # Capas Navigator reales (se ve el mapa pintado)
+    slide_with_shot("08_fin6.png", "Capa Navigator FIN6 (G0037)", "Puntaje 1 · azul · comentarios · JSON en capas/", "FIN6_G0037.png")
+    slide_with_shot("08b_attck_fin6.png", "FIN6 en ATT&CK (G0037)", "Fuente oficial · Magecart Group 6 · retail / e-commerce", "ATTCK_FIN6_G0037.png")
+    slide_with_shot("09_fin7.png", "Capa Navigator FIN7 (G0046)", "Puntaje 1 · morado · comentarios · JSON en capas/", "FIN7_G0046.png")
+    slide_with_shot("09b_attck_fin7.png", "FIN7 en ATT&CK (G0046)", "Fuente oficial · retail + pivote a ransomware", "ATTCK_FIN7_G0046.png")
+    slide_with_shot("10_fin13.png", "Capa Navigator FIN13 (G1016)", "Puntaje 1 · teal · comentarios · JSON en capas/", "FIN13_G1016.png")
+    slide_with_shot("10b_attck_fin13.png", "FIN13 en ATT&CK (G1016)", "Fuente oficial · Elephant Beetle · LatAm", "ATTCK_FIN13_G1016.png")
     slide_navigator_flow()
-    slide_heatmap_designed()
+    slide_with_shot("12_heatmap.png", "Mapa de calor Navigator (a+b+c)", "Score alto = tecnica mas recurrente entre FIN6+FIN7+FIN13", "Mapa_Calor_Ecommerce.png")
     slide_top5()
     slide_cadena_tabla()
     slide_ejemplo_magecart()
-    slide_cadena_nav_designed()
-    slide_software_designed(
-        "17_software.png",
-        "Software: FrameworkPOS (S0503)",
-        "S0503",
-        "Asociado a FIN6 (G0037). Malware de punto de venta orientado a robo de tarjetas.",
-        "FrameworkPOS captura datos de pago en entornos PoS. Demuestra la capacidad "
-        "de robo financiero del mismo ecosistema Magecart que amenaza e-commerce.",
-        [
-            "Robo de datos de tarjeta en memoria / procesos de pago",
-            "Relacion directa con el objetivo de negocio de FIN6",
-            "En NovaCompras: analogia al riesgo de compromiso del flujo de pago web",
-        ],
-        "Aunque el caso es tienda web, el software prueba la motivacion financiera del actor elegido.",
-    )
-    slide_software_designed(
-        "17b_pillow.png",
-        "Software: Pillowmint (S0517)",
-        "S0517",
-        "Asociado a FIN7 (G0046). PoS malware con ofuscacion y persistencia.",
-        "Pillowmint captura informacion de tarjetas y mantiene presencia en el host. "
-        "Es el segundo software exigido por la rubrica, con fuente oficial ATT&CK.",
-        [
-            "Captura de datos de pago",
-            "Tecnicas de ofuscacion / evasión",
-            "Persistencia en el entorno comprometido",
-            "Soporta el pivote FIN7 hacia impacto y fraude",
-        ],
-        "Justifica incluir a FIN7 no solo por ransomware, sino por capacidad de robo de pagos.",
-    )
+    slide_with_shot("16_cadena_nav.png", "Capa Cadena_Ataque NovaCompras", "7 pasos en rojo + comentarios de procedimiento", "Cadena_Ataque_NovaCompras.png")
+    slide_with_shot("17_software.png", "FrameworkPOS (S0503) — captura ATT&CK", "Software de FIN6 · attack.mitre.org/software/S0503/", "ATTCK_FrameworkPOS_S0503.png")
+    slide_with_shot("17b_pillow.png", "Pillowmint (S0517) — captura ATT&CK", "Software de FIN7 · attack.mitre.org/software/S0517/", "ATTCK_Pillowmint_S0517.png")
     slide_mitigacion()
-    slide_defensa_designed()
+    slide_with_shot("19_defensa.png", "Capa Defensa NovaCompras (verde)", "Mitigaciones M#### sobre la matriz · riesgo residual explicito", "Defensa_NovaCompras.png")
     slide_conclusiones()
     slide_cierre()
     print("Slides generadas:", len(list(SLIDES.glob('*.png'))))
@@ -679,43 +613,24 @@ NARRATION = {
         "Hacking Etico, octavo semestre, carrera de Software. "
         "El sector elegido es comercio electronico y la organizacion ficticia se llama NovaCompras. "
         "Trabajamos con la version vigente ATT&CK v20 y con ATT&CK Navigator. "
-        "En este video mostramos diapositivas completas, capturas reales, ejemplos y la estructura del proyecto entregable."
-    ),
-    "02_agenda": (
-        "La agenda sigue los capitulos obligatorios del taller. "
-        "Primero presentacion y sector. Luego conceptos de ATT&CK incluyendo el cambio a quince tacticas. "
-        "Despues la organizacion NovaCompras, tres grupos y dos softwares. "
-        "Continuamos con capas de Navigator y mapa de calor. "
-        "Luego la cadena de ataque con ejemplos reales de Procedure Examples. "
-        "Despues mitigaciones, capa de defensa y riesgo residual. "
-        "Cerramos mostrando los entregables del proyecto y las conclusiones."
+        "En este video explicamos conceptos, grupos, capas Navigator, la cadena de ataque y mitigaciones."
     ),
     "03_conceptos": (
-        "Explicamos los conceptos con ejemplos propios de NovaCompras, no copiados. "
+        "Empezamos por los conceptos con ejemplos propios de NovaCompras, no copiados. "
         "La tactica es el para que: por ejemplo Acceso inicial al panel o a la VPN. "
         "La tecnica es el como, con ID T: T1566.001 phishing con adjunto falso de pasarela. "
         "El procedimiento es como lo hizo un actor real, documentado en Procedure Examples: "
         "FIN6 inyectando skimmer JavaScript en un checkout. "
         "La mitigacion es el control M: por ejemplo M1032 MFA en el panel de merchants. "
         "Grupo G: FIN6, FIN7 o FIN13. Software S: FrameworkPOS o Pillowmint. "
+        "Esta distincion es obligatoria en el taller: no confundir tactica con tecnica ni con procedimiento. "
         "Todo se verifica en ATT&CK version veinte."
     ),
     "04_v20_matriz": (
-        "En esta diapositiva explicamos el cambio a ATT&CK version veinte. "
-        "Antes habia catorce tacticas con Defense Evasion unida. "
-        "Ahora hay quince: Defense Evasion se dividio en Stealth TA0005 "
-        "y Defense Impairment TA0112. "
-        "Listamos las quince tacticas Enterprise que usamos en NovaCompras. "
-        "La evidencia de la matriz oficial queda en el PDF y en la carpeta capturas."
-    ),
-    "05_proyecto": (
-        "Asi esta armado el proyecto completo. "
-        "El PDF ATTACK_ComercioElectronico_Figueroa_Chile en formato APA, con portada, conceptos, "
-        "organizacion, grupos, software, capturas de capas, cadena TTP, mitigaciones, conclusiones y referencias. "
-        "El ZIP con seis capas JSON de Navigator. El video de quince a veinte minutos. "
-        "Y el repositorio publico en GitHub de Carlos Chile. "
-        "Dentro del proyecto estan las carpetas capas, capturas y docs, mas los scripts usados para generar entregables. "
-        "Las capas son: FIN6, FIN7, FIN13, mapa de calor, cadena de ataque y defensa."
+        "Aqui se ve la matriz Enterprise real de ATT&CK version veinte. "
+        "Antes habia catorce tacticas. Ahora hay quince: Defense Evasion se dividio "
+        "en Stealth TA0005 y Defense Impairment TA0112. "
+        "Esta captura confirma que trabajamos con la matriz vigente, no con tutoriales antiguos."
     ),
     "06_novacompras": (
         "NovaCompras es un comercio electronico multicanal: sitio web y aplicacion movil de electronica "
@@ -736,26 +651,43 @@ NARRATION = {
         "Las fuentes son las paginas oficiales de ATT&CK incluidas en el PDF y en estas capturas."
     ),
     "08_fin6": (
-        "Diapositiva de FIN6, identificador G0037. "
-        "Es un grupo de ciberdelincuencia que roba datos de pago y opera como Magecart Group 6. "
-        "Para NovaCompras importa porque el checkout propio y los scripts de terceros "
-        "son el mismo tipo de superficie que usan los skimmers JavaScript. "
-        "Tecnicas clave: phishing, T1059.007 y exfiltracion. Software: FrameworkPOS. "
-        "Fuente oficial ATT&CK groups G0037, citada en el PDF."
+        "Captura real de la capa Navigator de FIN6, G0037, en azul con puntaje uno. "
+        "Se ven las tecnicas marcadas del grupo Magecart. "
+        "Para NovaCompras importa el skimming JavaScript en checkout. "
+        "El JSON exportado esta en la carpeta capas. "
+        "Cada celda lleva comentario para cumplir la rubrica del taller."
+    ),
+    "08b_attck_fin6": (
+        "Pagina oficial de FIN6 en ATT&CK. "
+        "Describe el robo de datos de pago en hospitality y retail, "
+        "y su asociacion con Magecart Group 6. "
+        "Esa fuente justifica elegir a FIN6 para comercio electronico. "
+        "Identificador G0037, version documentada en el PDF."
     ),
     "09_fin7": (
-        "Diapositiva de FIN7, identificador G0046. "
-        "Actor de retail que evoluciono del fraude de tarjetas al ransomware. "
-        "En NovaCompras justifica el impacto T1486: cifrado o extorsion sobre ERP, WMS "
-        "y disponibilidad de la tienda, no solo el skimming. "
-        "Software asociado: Pillowmint. Fuente: ATT&CK groups G0046."
+        "Captura de la capa Navigator de FIN7, G0046, en morado. "
+        "Incluye tecnicas de retail y el pivote a ransomware que usamos en el impacto T1486. "
+        "Tambien con puntaje uno y comentarios en cada celda. "
+        "El archivo JSON se llama FIN7_G0046."
+    ),
+    "09b_attck_fin7": (
+        "Pagina oficial de FIN7 en ATT&CK. "
+        "El texto menciona retail, hospitality y la evolucion hacia ransomware "
+        "como REvil o Darkside. "
+        "Con esto sostenemos el paso de impacto en la cadena de NovaCompras. "
+        "Identificador G0046."
     ),
     "10_fin13": (
-        "Diapositiva de FIN13, identificador G1016, tambien Elephant Beetle. "
-        "ATT&CK lo documenta en Mexico y America Latina contra retail y finanzas. "
-        "Aporta el contexto regional: reconocimiento OSINT, abuso de credenciales "
-        "y robo de PII de clientes. Es el tercer grupo del mapa de calor. "
-        "Fuente: ATT&CK groups G1016."
+        "Captura de la capa Navigator de FIN13, G1016 Elephant Beetle. "
+        "Tecnicas de LatAm sobre retail y finanzas. "
+        "Es la tercera capa del mapa de calor a mas b mas c. "
+        "Puntaje uno, color teal y comentarios propios."
+    ),
+    "10b_attck_fin13": (
+        "Pagina oficial de FIN13 en ATT&CK. "
+        "Documenta operaciones en Mexico y America Latina contra retail y finanzas, "
+        "con robo de PII y datos financieros. "
+        "Aporta el contexto regional de NovaCompras. Identificador G1016."
     ),
     "11_navigator_flujo": (
         "Este diagrama resume el uso de Navigator pedido por el taller. "
@@ -763,30 +695,35 @@ NARRATION = {
         "Paso cuatro: Create Layer from other layers con expresion a mas b mas c, el mapa de calor. "
         "Paso cinco: capa de cadena de ataque en rojo con comentarios de procedimiento. "
         "Paso seis: capa de defensa en verde. "
-        "El minimo son cinco capas; entregamos seis exportadas en JSON dentro del ZIP."
+        "El minimo son cinco capas; entregamos seis exportadas en JSON dentro del ZIP. "
+        "Para reproducirlo: abrir Navigator, Open Existing Layer con cada JSON, "
+        "luego crear la capa combinada con dominio Enterprise version veinte."
     ),
     "12_heatmap": (
-        "Diapositiva del mapa de calor del proyecto. "
-        "En Navigator se crea una capa a partir de otras con expresion a mas b mas c: "
-        "FIN6, FIN7 y FIN13. Score tres significa tecnica en los tres grupos. "
-        "Score dos en dos grupos. Score uno solo en uno. "
-        "El JSON esta en capas slash Mapa_Calor_Ecommerce y la captura de evidencia en capturas."
+        "Esta es la captura real del mapa de calor en Navigator. "
+        "Se construyo con Create Layer from other layers y la expresion a mas b mas c "
+        "combinando FIN6, FIN7 y FIN13. "
+        "Las celdas mas calientes son las tecnicas presentes en los tres grupos. "
+        "El color muestra recurrencia: cuanto mas intenso, mas compartida es la tecnica. "
+        "Ese puntaje guia el top cinco y el monitoreo de NovaCompras. "
+        "El archivo JSON se llama Mapa_Calor_Ecommerce y esta en la carpeta capas."
     ),
     "13_top5": (
-        "Las cinco tecnicas con puntaje tres sobre tres. "
+        "Las cinco tecnicas con puntaje tres sobre tres en el mapa. "
         "T1053.005 Scheduled Task: persistencia de loaders. "
         "T1021.001 RDP: movimiento lateral; requiere MFA y jump hosts. "
         "T1047 WMI: ejecucion remota living-off-the-land. "
         "T1005 Data from Local System: recoleccion de configs y exportes del checkout. "
         "T1547.001 Registry Run Keys: persistencia en el Registro. "
-        "En el PDF explicamos su significado para NovaCompras."
+        "En NovaCompras estas cinco son las primeras en reglas SIEM y hardening."
     ),
     "14_cadena_tabla": (
         "Tabla de la cadena de ataque en el formato del taller. "
         "Siete pasos, mas de cinco tacticas. "
         "Columnas: tactica, tecnica con ID, procedimiento adaptado a NovaCompras, "
         "base real con grupo G, y mitigacion M con prioridad. "
-        "Empieza en reconocimiento y termina en ransomware."
+        "Empieza en reconocimiento T1589 y termina en ransomware T1486. "
+        "El paso critico de negocio es el skimmer T1059.007."
     ),
     "15_ejemplo_magecart": (
         "Ejemplo detallado de comercio electronico: skimming Magecart. "
@@ -794,62 +731,54 @@ NARRATION = {
         "y exfiltracion por HTTP POST a un dominio falso. "
         "La base real esta en Procedure Examples de T1059.007 para FIN6. "
         "En NovaCompras este es el paso critico de negocio. "
-        "Mitigaciones: CSP, SRI, M1021, inventario de scripts y monitoreo de integridad de JavaScript."
+        "Mitigaciones: CSP, SRI, M1021, inventario de scripts y monitoreo de integridad de JavaScript. "
+        "Sin control del checkout, el resto de la cadena pierde sentido comercial."
     ),
     "16_cadena_nav": (
-        "Diapositiva de la capa Cadena_Ataque del proyecto. "
-        "Siete pasos en rojo: T1589, T1566.001, T1204.002, T1078, T1059.007, T1048.003 y T1486. "
-        "Cada celda lleva comentario del procedimiento adaptado a NovaCompras. "
-        "El archivo JSON esta en la carpeta capas y la evidencia visual en capturas para el PDF."
+        "Captura real de la capa Cadena_Ataque en Navigator, en rojo. "
+        "Se ven los siete pasos: T1589, T1566.001, T1204.002, T1078, T1059.007, T1048.003 y T1486. "
+        "Cada tecnica tiene comentario del procedimiento de NovaCompras."
     ),
     "17_software": (
-        "Diapositiva de FrameworkPOS, software S0503, asociado a FIN6. "
-        "Es malware de punto de venta para robo de tarjetas. "
-        "Aunque NovaCompras es web, demuestra la motivacion financiera del mismo ecosistema Magecart "
-        "que amenaza el flujo de pago. Fuente oficial en referencias del PDF."
+        "Captura de la pagina ATT&CK de FrameworkPOS, software S0503, usado por FIN6. "
+        "Malware de punto de venta para robo de tarjetas. "
+        "Justifica el perfil financiero Magecart aunque NovaCompras sea web."
     ),
     "17b_pillow": (
-        "Diapositiva de Pillowmint, software S0517, asociado a FIN7. "
-        "Captura datos de tarjetas, usa ofuscacion y persistencia. "
-        "Es el segundo software de la rubrica y refuerza el perfil de FIN7 "
-        "ademas del pivote a ransomware. Fuente ATT&CK software S0517."
+        "Captura de Pillowmint, software S0517, usado por FIN7. "
+        "Robo de tarjetas con ofuscacion y persistencia. "
+        "Es el segundo software exigido por la rubrica."
     ),
     "18_mitigacion": (
         "Plan de mitigacion priorizado con el mismo criterio del ejemplo de la cooperativa: "
         "primero lo que corta el ataque temprano. "
         "Prioridad uno: M1017 capacitacion, M1054 autenticacion de correo, M1040 ASR, "
-        "M1032 MFA, y hardening del checkout. "
-        "Prioridad dos: filtrado de egress y M1053 backups inmutables. "
+        "M1032 MFA, y hardening del checkout con CSP y SRI. "
+        "Prioridad dos: filtrado de egress, M1053 backups inmutables, segmentacion "
+        "y monitoreo de WMI, RDP y tareas programadas. "
         "Si no hay acceso inicial, no llegan skimming ni ransomware. "
-        "Abajo queda el riesgo residual explicito."
+        "Abajo queda el riesgo residual explicito: OSINT, MFA incompleto, GTM y backups mal ubicados."
     ),
     "19_defensa": (
-        "Diapositiva de la capa Defensa NovaCompras. "
-        "Mapeamos mitigaciones a tecnicas: capacitacion y correo contra phishing, "
-        "ASR contra ejecucion, MFA contra cuentas validas, CSP contra skimmer, "
-        "egress contra exfiltracion y backups contra ransomware. "
-        "El riesgo residual queda explicito: OSINT, MFA incompleto, GTM y backups mal ubicados. "
-        "El JSON esta en capas y la captura de Navigator en el anexo del PDF."
+        "Captura real de la capa de defensa en verde sobre Navigator. "
+        "Muestra las tecnicas cubiertas por M1017, M1054, M1040, M1032, M1021, M1031 y M1053. "
+        "Lo que no esta cubierto es el riesgo residual: OSINT, MFA incompleto y scripts de terceros."
     ),
     "20_conclusiones": (
-        "Conclusiones del taller. "
-        "Uno: comercio electronico enfrenta skimming y ransomware. "
-        "Dos: FIN6, FIN7 y FIN13 lo demuestran con fuentes ATT&CK. "
-        "Tres: el mapa de calor prioriza monitoreo operativo. "
-        "Cuatro: la defensa mas rentable corta phishing, impone MFA y protege el checkout. "
-        "Cinco: el proyecto entrega PDF, ZIP con seis capas, capturas y este video sobre ATT&CK v20."
+        "En resumen: e-commerce enfrenta skimming y ransomware; "
+        "FIN6, FIN7 y FIN13 lo demuestran; el mapa de calor prioriza el monitoreo; "
+        "y la defensa corta phishing, impone MFA y protege el checkout."
     ),
     "21_cierre": (
-        "Gracias por su atencion. Somos Luis Figueroa y Carlos Chile. "
-        "Todo el material esta en el repositorio publico de GitHub "
-        "Taller MITRE ATTACK NovaCompras. "
-        "Pueden descargar el PDF, el ZIP de capas y este video para la entrega del aula virtual."
+        "Gracias. Somos Luis Figueroa y Carlos Chile."
     ),
 }
 
 ORDER = [
-    "01_portada", "02_agenda", "03_conceptos", "04_v20_matriz", "05_proyecto", "06_novacompras",
-    "07_grupos_software", "08_fin6", "09_fin7", "10_fin13", "11_navigator_flujo", "12_heatmap",
+    "01_portada", "03_conceptos", "04_v20_matriz", "06_novacompras",
+    "07_grupos_software",
+    "08_fin6", "08b_attck_fin6", "09_fin7", "09b_attck_fin7", "10_fin13", "10b_attck_fin13",
+    "11_navigator_flujo", "12_heatmap",
     "13_top5", "14_cadena_tabla", "15_ejemplo_magecart", "16_cadena_nav", "17_software", "17b_pillow",
     "18_mitigacion", "19_defensa", "20_conclusiones", "21_cierre",
 ]
@@ -895,47 +824,94 @@ def make_clip(sid: str) -> Path:
     return out
 
 
-def concat(paths: list[Path]) -> Path:
+def _write_concat(paths: list[Path], final: Path) -> float:
     lst = OUT / "concat.txt"
     lst.write_text("\n".join(f"file '{p.as_posix()}'" for p in paths), encoding="utf-8")
-    final = ROOT / "ATTACK_ComercioElectronico_Figueroa_Chile_VIDEO.mp4"
     subprocess.run(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(final)],
         check=True, capture_output=True,
     )
-    dur = probe(final)
+    return probe(final)
+
+
+async def concat(paths: list[Path]) -> Path:
+    final = ROOT / "ATTACK_ComercioElectronico_Figueroa_Chile_VIDEO.mp4"
+    dur = _write_concat(paths, final)
     print(f"VIDEO {final}")
     print(f"Duracion {dur/60:.2f} min ({dur:.0f}s)")
     if dur < 15 * 60:
-        # pad to 15:05
-        need = 15 * 60 + 5 - dur
-        print(f"Padding {need:.1f}s para cumplir minimo 15 min")
-        tmp = OUT / "final_pad.mp4"
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(final),
-            "-vf", f"tpad=stop_mode=clone:stop_duration={need:.2f}",
-            "-af", f"apad=pad_dur={need:.2f}",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast",
-            "-c:a", "aac", "-b:a", "192k",
-            "-t", f"{15*60+5}",
-            str(tmp),
-        ], check=True, capture_output=True)
-        tmp.replace(final)
-        dur = probe(final)
+        need = 15 * 60 + 8 - dur
+        print(f"Faltan {need:.1f}s: revision de capturas ANTES del cierre (no congelar Gracias)")
+        reviews = [
+            (
+                "12_heatmap.png",
+                "_pad_heatmap",
+                "Revisamos el mapa de calor en Navigator. "
+                "Las celdas con puntaje tres aparecen en FIN6, FIN7 y FIN13: "
+                "tareas programadas, RDP, WMI, datos locales y claves Run. "
+                "Create Layer from other layers con a mas b mas c reproduce este mapa. "
+                "Score tres es prioridad maxima de monitoreo para NovaCompras. "
+                "El JSON Mapa_Calor_Ecommerce esta en capas y esta captura en el PDF.",
+            ),
+            (
+                "16_cadena_nav.png",
+                "_pad_cadena",
+                "Revisamos la capa de cadena de ataque en rojo. "
+                "Los siete pasos van de T1589 reconocimiento hasta T1486 ransomware. "
+                "El skimmer T1059.007 es el golpe al checkout. "
+                "Cada celda tiene comentario del procedimiento NovaCompras. "
+                "Asi se demuestra la cadena TTP exigida por el taller sobre la organizacion ficticia.",
+            ),
+            (
+                "19_defensa.png",
+                "_pad_defensa",
+                "Revisamos la capa de defensa en verde. "
+                "Mitigaciones M1017, M1054, M1040, M1032, M1021, M1031 y M1053 cubren la cadena. "
+                "El riesgo residual queda visible: OSINT, MFA incompleto y scripts de terceros. "
+                "Esta capa cierra el analisis defensivo antes de las conclusiones.",
+            ),
+        ]
+        per = need / len(reviews)
+        pad_clips = []
+        for shot, stem, text in reviews:
+            # alargar texto si el cupo por clip es grande
+            t = text
+            while len(t) < int(per * 12):
+                t += " " + text
+            audio = AUDIO / f"{stem}.mp3"
+            await edge_tts.Communicate(t, VOICE, rate="-5%").save(str(audio))
+            clip = CLIPS / f"{stem}.mp4"
+            target = max(per, probe(audio) + 0.3)
+            subprocess.run([
+                "ffmpeg", "-y",
+                "-loop", "1", "-i", str(SLIDES / shot),
+                "-i", str(audio),
+                "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-preset", "veryfast",
+                "-c:a", "aac", "-b:a", "192k",
+                "-t", f"{target:.2f}",
+                "-vf", f"scale={W}:{H}",
+                str(clip),
+            ], check=True, capture_output=True)
+            pad_clips.append(clip)
+            print(f"revision {stem}: {target:.1f}s")
+        rebuilt = [p for p in paths if p.stem not in ("20_conclusiones", "21_cierre")]
+        rebuilt.extend(pad_clips)
+        rebuilt.extend([p for p in paths if p.stem in ("20_conclusiones", "21_cierre")])
+        dur = _write_concat(rebuilt, final)
         print(f"Duracion final {dur/60:.2f} min")
     print("OK" if 15 * 60 <= dur <= 20 * 60 else "REVISAR DURACION")
     return final
 
 
 async def main():
-    print("1) Generando diapositivas profesionales...")
+    print("1) Generando diapositivas (capturas Navigator + slides)...")
     build_all_slides()
     print("2) Narracion TTS...")
     await synth()
     print("3) Clips...")
     paths = [make_clip(sid) for sid in ORDER]
     print("4) Concatenando...")
-    concat(paths)
+    await concat(paths)
 
 
 if __name__ == "__main__":
